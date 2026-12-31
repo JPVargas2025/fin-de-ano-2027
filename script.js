@@ -369,5 +369,14 @@ renderWall();
 renderTree();
 renderPostits();
 
+document.getElementById('unlockBtn')?.addEventListener('click', unlockCard);
+
+document.getElementById('codeInput')?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    unlockCard();
+  }
+});
+
 syncFromCloud();
 setInterval(syncFromCloud, 8000);

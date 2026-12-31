@@ -56,10 +56,13 @@ const searchEl = document.getElementById('treeSearch');
 const hintEl = document.getElementById('treeMatchHint');
 const boardEl = document.getElementById('postitBoard');
 const slotSelect = document.getElementById('postitSlot');
+const postitCodeEl = document.getElementById('postitCode');
+const postitErrorEl = document.getElementById('postitError');
 
 let activePerson = null;
 let searchQuery = '';
 let isSyncing = false;
+const verifiedCodes = new Map();
 
 const NOTE_COLORS = ['#a9c4f5', '#fff59d', '#f7a8b8', '#c8f29b', '#a7f3d0', '#d8b4fe', '#fed7aa', '#f8fafc'];
 
@@ -192,6 +195,10 @@ function renderPostits() {
       if (slotSelect) slotSelect.value = p.id;
       document.getElementById('postitAuthor').value = note?.author || p.name;
       document.getElementById('postitText').value = note?.text || '';
+      if (postitCodeEl) {
+        postitCodeEl.value = verifiedCodes.get(p.id) || '';
+      }
+      if (postitErrorEl) postitErrorEl.textContent = '';
       document.getElementById('postitText').focus();
     });
     boardEl.appendChild(el);
@@ -290,6 +297,7 @@ function unlockCard() {
 
   if (input === activePerson.code.toUpperCase()) {
     unlockedIds.add(activePerson.id);
+    verifiedCodes.set(activePerson.id, activePerson.code.toUpperCase());
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...unlockedIds]));
     saveUnlockedToCloud(activePerson.id);
 
@@ -342,16 +350,49 @@ window.addEventListener('scroll', updateActiveNav, { passive: true });
 window.addEventListener('resize', updateActiveNav);
 updateActiveNav();
 
+slotSelect?.addEventListener('change', () => {
+  const id = Number(slotSelect.value || 1);
+  if (postitCodeEl) {
+    postitCodeEl.value = verifiedCodes.get(id) || '';
+  }
+  if (postitErrorEl) postitErrorEl.textContent = '';
+});
+
 document.getElementById('postitSaveBtn')?.addEventListener('click', () => {
   const id = Number(slotSelect?.value || 1);
-  const author = document.getElementById('postitAuthor').value.trim() || `Invitado #${id}`;
+  const person = PEOPLE.find(p => p.id === id);
+  const enteredCode = (postitCodeEl?.value || '').trim().toUpperCase();
+  const author = document.getElementById('postitAuthor').value.trim() || person?.name || `Invitado #${id}`;
   const text = document.getElementById('postitText').value.trim();
-  if (!text) return;
+
+  if (postitErrorEl) postitErrorEl.textContent = '';
+
+  if (!person || enteredCode !== person.code.toUpperCase()) {
+    if (postitErrorEl) {
+      postitErrorEl.textContent = 'Código incorrecto para ese post-it. Solo puedes publicar o editar el tuyo.';
+    }
+    postitCodeEl?.focus();
+    return;
+  }
+
+  if (!text) {
+    if (postitErrorEl) {
+      postitErrorEl.textContent = 'Escribe tu deseo o agradecimiento antes de pegar el post-it.';
+    }
+    document.getElementById('postitText')?.focus();
+    return;
+  }
+
+  verifiedCodes.set(id, person.code.toUpperCase());
   const payload = { author, text, updatedAt: Date.now() };
   savedNotes[id] = payload;
   localStorage.setItem(POSTIT_KEY, JSON.stringify(savedNotes));
   savePostitToCloud(id, payload);
   renderPostits();
+  if (postitErrorEl) {
+    postitErrorEl.style.color = '#a7f3d0';
+    postitErrorEl.textContent = 'Post-it guardado y sincronizado.';
+  }
 });
 
 searchEl?.addEventListener('input', (e) => {

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Felices Fiestas! | 2026 → 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+ <nav class="quick-nav" aria-label="Navegación de momentos">
+  <a href="#inicio" data-nav="inicio">Inicio</a>
+  <a href="#muro" data-nav="muro">Muro</a>
+  <a href="#arbol" data-nav="arbol">Árbol</a>
+  <a href="#celebracion" data-nav="celebracion">Celebración</a>
+  <a href="#postits" data-nav="postits">Post-its</a>
+  <a href="#cierre" data-nav="cierre">Cierre</a>
+</nav>
+
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- SECCIÓN 1: HERO -->
+<header id="inicio" class="hero section">
+    <div class="hero-content">
+      <p class="eyebrow">UN DETALLE ESPECIAL</p>
+      <h1 class="gold-text">¡Felices Fiestas!</h1>
+
+      <div class="year-transition">
+        <span class="year-prefix">202</span>
+        <div class="digit-roller">
+          <div class="digit-track">
+            <span>6</span>
+            <span>7</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-subtitle">
+        Gracias por ser parte de mi historia. <br>Cerramos el 2026 con gratitud y encendemos el 2027 con los brazos abiertos.
+      </p>
+      <a href="#muro" class="btn-gold">Descubrir recuerdos ↓</a>
+    </div>
+
+    <div class="hero-video-wrapper">
+      <video class="hero-video" autoplay muted loop playsinline controls poster="assets/yo.jpg">
+        <source src="assets/video/bienvenida.mp4" type="video/mp4" />
+        Tu navegador no soporta video.
+      </video>
+    </div>
+  </header>
+
+  <!-- SECCIÓN 2: MURO DE MADERA CON CUERDAS Y PINZAS -->
+  <section id="muro" class="section wall-section">
+    <h2 class="section-title gold-text">Muro de recuerdos</h2>
+    <p class="section-subtitle">
+      Las fotos inician como un rollo sin revelar. <br>Al abrir las cartas en el árbol se van iluminando aquí. <br>Toca cualquiera para verla más grande.
+    </p>
+    <div class="wood-frame">
+      <div id="photoWall" class="photo-wall-ropes"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: ÁRBOL GIGANTE -->
+  <section id="arbol" class="section tree-section">
+    <h2 class="section-title gold-text">Árbol de los regalos</h2>
+    <p class="section-subtitle">
+      Pasa el cursor sobre un sobre para ver el nombre, haz clic para ingresar el código y abre tu mensaje.
+    </p>
+    <div class="tree-search-wrap">
+      <input id="treeSearch" class="tree-search-input" type="search" placeholder="Escribe tu nombre para saber cuál carta es..." />
+      <p id="treeMatchHint" class="tree-match-hint"></p>
+    </div>
+    <div class="tree-stage">
+      <img src="assets/arbol.png" alt="Árbol navideño" class="tree-bg-img" />
+      <div id="treeCards" class="tree-overlay"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: CELEBRACIÓN -->
+  <section id="celebracion" class="section celebration-section">
+    <h2 class="section-title gold-text">Celebrando la vida juntos</h2>
+    <div class="single-celebration-frame">
+      <img src="assets/celebracion/todos.jpg" alt="Todos celebrando la vida" />
+      <div class="big-slide-caption">
+        <h3>Un mismo latido en nuestros Corazones</h3>
+        <p>Cumpleaños, Navidades y despedidas de año condensados con las mejores personas que me pudo tocar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: PIZARRA DE 33 POST-ITS -->
+  <section id="postits" class="section postits-section">
+    <h2 class="section-title gold-text">Pizarra de deseos y agradecimientos</h2>
+    <p class="section-subtitle">
+      Deja aquí tu agradecimiento o deseo de fin de año y compártelo con todos. <br>Haz clic en cualquier post-it para escribir o leer.
+    </p>
+    <div class="postit-form">
+      <input id="postitAuthor" type="text" placeholder="Tu nombre" maxlength="35" />
+      <input id="postitText" type="text" placeholder="Tu deseo o agradecimiento para el 2027..." maxlength="140" />
+      <select id="postitSlot"></select>
+      <button id="postitSaveBtn" class="btn-gold" type="button">Pegar post-it</button>
+    </div>
+    <div id="postitBoard" class="postit-board"></div>
+  </section>
+
+  <!-- SECCIÓN 6: DESPEDIDA FINAL -->
+ <footer id="cierre" class="section closing-section">
+    <div class="closing-card">
+      <img src="assets/yo.jpg" alt="Juan Pablo" class="closing-photo" />
+      <div class="closing-text">
+        <h2 class="gold-text">¡Vamos por un 2027 inolvidable!</h2>
+        <p>
+          Gracias por el cariño, la paciencia, las locuras y el apoyo incondicional durante todo este camino. <br>Llevarlos en mi vida es el mejor regalo que he recibido.
+        </p>
+        <p class="signature">Con todo mi cariño, <strong>Mr. Paulus</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: LIGHTBOX DEL MURO -->
+  <div id="wallModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="wallModal"></div>
+    <div class="modal-box lightbox-box">
+      <button class="close-btn" data-close="wallModal">&times;</button>
+      <img id="wallModalImg" src="" alt="Recuerdo" />
+      <p id="wallModalCaption"></p>
+    </div>
+  </div>
+
+  <!-- MODAL: CÓDIGO SECRETO -->
+  <div id="codeModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="codeModal"></div>
+    <div class="modal-box code-box">
+      <button class="close-btn" data-close="codeModal">&times;</button>
+      <p class="eyebrow">CARTA SELLADA</p>
+      <h3 id="codeModalName" class="gold-text">Nombre</h3>
+      <p class="code-hint">Ingresa tu código secreto para abrir tu carta:</p>
+      <input type="password" id="codeInput" placeholder="Tu código aquí..." maxlength="12" />
+      <p id="codeError" class="error-msg"></p>
+      <button id="unlockBtn" class="btn-gold">Abrir tarjeta</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CARTA ABIERTA -->
+  <div id="cardModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="cardModal"></div>
+    <div class="modal-box letter-box letter-side-by-side">
+      <button class="close-btn" data-close="cardModal">&times;</button>
+      <div class="letter-photo-col">
+        <img id="letterImg" src="" alt="Recuerdo" />
+      </div>
+      <div class="letter-text-col">
+        <p class="eyebrow">CARTA ABIERTA</p>
+        <h3 id="letterPersonName" class="gold-text">Nombre</h3>
+        <p id="letterText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="sketch.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

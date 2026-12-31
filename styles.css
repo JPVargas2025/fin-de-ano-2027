@@ -246,15 +246,40 @@ body {
   position: absolute;
   top: 9px;
   right: 9px;
-  background: rgba(7, 19, 24, 0.9);
-  color: var(--gold-light);
+  background: rgba(7, 19, 24, 0.94);
+  color: #fff6c7 !important;
+  -webkit-text-fill-color: #fff6c7 !important;
   border: 1px solid var(--gold);
-  font-size: 0.62rem;
-  padding: 0.16rem 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.58rem;
   border-radius: 999px;
-  z-index: 3;
+  z-index: 4;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
-
+.postit-form textarea {
+  flex: 1 1 320px;
+  min-width: 240px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(246, 226, 122, 0.65);
+  background: rgba(6, 18, 22, 0.92);
+  color: var(--cream);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+.postit-form input[type="password"] {
+  min-width: 190px;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(246, 226, 122, 0.65);
+  background: rgba(6, 18, 22, 0.92);
+  color: var(--cream);
+  font-size: 0.95rem;
+}
 /* BUSCADOR DEL ÁRBOL */
 .tree-search-wrap {
   max-width: 480px;

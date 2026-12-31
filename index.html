@@ -98,11 +98,12 @@
     </p>
     <div class="postit-form">
       <input id="postitAuthor" type="text" placeholder="Tu nombre" maxlength="35" />
-      <input id="postitText" type="text" placeholder="Tu deseo o agradecimiento para el 2027..." maxlength="140" />
       <select id="postitSlot"></select>
+      <input id="postitCode" type="password" placeholder="Tu código (ej. JP-01-LUZ)" maxlength="14" autocomplete="off" />
+      <textarea id="postitText" placeholder="Tu deseo o agradecimiento para el 2027..." maxlength="360" rows="2"></textarea>
       <button id="postitSaveBtn" class="btn-gold" type="button">Pegar post-it</button>
     </div>
-    <div id="postitBoard" class="postit-board"></div>
+    <p id="postitError" class="error-msg"></p>
   </section>
 
   <!-- SECCIÓN 6: DESPEDIDA FINAL -->

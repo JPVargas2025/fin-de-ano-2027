@@ -33,7 +33,7 @@ const PEOPLE = [
   { id: 27, name: "Kalimba Hernandez", code: "JP-27-KAL", thumb: "assets/cartas/p27_1.jpg", message: "Amigo, gracias por tu autenticidad, las risas y por sumar en este año. ¡Feliz 2027!" },
   { id: 28, name: "Willy Posso",       code: "JP-28-WIL", thumb: "assets/cartas/p28_1.jpg", message: "Gran amigo, gracias por la lealtad y por estar siempre con buena disposición. ¡Feliz 2027, hermano!" },
   { id: 29, name: "Miguel Quintero",   code: "JP-29-MIG", thumb: "assets/cartas/p29_1.jpg", message: "Migue, gran amigo, gracias por el humor, el respaldo y los buenos ratos del 2026. ¡Feliz 2027!" },
-  { id: 30, name: "Anderson Velasquez",code: "JP-30-AND", thumb: "assets/cartas/p30_1.jpg", message: "Andy, gran amigo, gracias por la amistad franca y por acompañarme en este camino. ¡Feliz 2027!" },
+  { id: 30, name: "Anderson Velasquez", code: "JP-30-AND", thumb: "assets/cartas/p30_1.jpg", message: "Andy, gran amigo, gracias por la amistad franca y por acompañarme en este camino. ¡Feliz 2027!" },
 
   { id: 31, name: "Leidy Lool",        code: "JP-31-LEI", thumb: "assets/cartas/p31_1.jpg", message: "Amiga, gracias por tu cariño genuino y por haber hecho parte de este año. ¡Que el 2027 venga brillante!" },
   { id: 32, name: "Juliana Arenas",    code: "JP-32-JUL", thumb: "assets/cartas/p32_1.jpg", message: "Amiga, gracias por tu sensibilidad y por los momentos compartidos en el 2026. ¡Feliz 2027!" },
